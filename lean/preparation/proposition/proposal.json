@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist one infinite $B_2$ sequence in Erdős's printed sense",
+      "id": "single-witness",
+      "lean_fragment": "∃ a : ℕ → ℕ, ErdosSidonDistinctSums a ∧\n    ∀ ε : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence consists of positive integers with $1\\le a_1<a_2<\\cdots$.",
+      "id": "positive-increasing",
+      "lean_fragment": "0 < a 0 ∧ StrictMono a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All sums of at most two distinct terms must be different for different choices of terms. Thus the sums $a_i+a_j$ with $i<j$ are pairwise distinct",
+      "id": "two-term-uniqueness",
+      "lean_fragment": "(∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and none equals a single term. The empty sum, if included, is zero.",
+      "id": "different-sum-lengths",
+      "lean_fragment": "(∀ i j k : ℕ, i < j → a i + a j ≠ a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\varepsilon>0$ there is a nonnegative integer $k_0(\\varepsilon)$ with\n$$\na_k<k^{2+\\varepsilon}\n$$\nfor every positive integer $k>k_0(\\varepsilon)$",
+      "id": "eventual-growth",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k : ℕ, K < k →\n      (a (k - 1) : ℝ) < Real.rpow (k : ℝ) (2 + ε)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6223ba612bedac5301e5dd42dda39cab4db31e66",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition follows the survey’s convention for sums and makes explicit that the same sequence must satisfy every eventual bound.",
+      "credit": "Paul Erdős records the joint conjecture with Simon Sidon in his 1980 survey. Ajtai, Komlós, and Szemerédi obtained an improvement over cubic growth. Imre Z. Ruzsa obtained a denser sequence, and Javier Cilleruelo gave an explicit construction at Ruzsa’s exponent.",
+      "motivation": "How slowly can an infinite sequence grow when choosing different small groups of terms must always give different sums? The conjecture asks whether a single sequence can get arbitrarily close to quadratic growth at every sufficiently large index.",
+      "statement": "Does there exist one infinite $B_2$ sequence in Erdős's printed sense such that for every real $\\varepsilon>0$ there is a nonnegative integer $k_0(\\varepsilon)$ with\n$$\na_k<k^{2+\\varepsilon}\n$$\nfor every positive integer $k>k_0(\\varepsilon)$?",
+      "title": "Erdős–Sidon conjecture on near-quadratic growth of an infinite sequence"
+    },
+    "zh": {
+      "contribution": "冻结命题沿用综述的求和约定，并明确要求同一条序列满足每个误差对应的尾部上界。",
+      "credit": "Paul Erdős 在 1980 年综述中记载了他与 Simon Sidon 的共同猜想。Ajtai、Komlós 和 Szemerédi 改进了三次增长界。Imre Z. Ruzsa 得到了更密的序列，Javier Cilleruelo 给出了达到 Ruzsa 指数的显式构造。",
+      "motivation": "每种少量选项都要得到不同的和时，无限序列最慢能增长到什么程度？猜想问同一条序列能否在每个充分大的下标上满足任意接近二次增长的上界。",
+      "statement": "是否存在一条符合 Erdős 印刷原文定义的无限 $B_2$ 序列，使得对每个实数 $\\varepsilon>0$，都存在非负整数 $k_0(\\varepsilon)$，且每个满足 $k>k_0(\\varepsilon)$ 的正整数 $k$ 都有\n$$\na_k<k^{2+\\varepsilon}?\n$$",
+      "title": "Erdős–Sidon 无限序列近二次增长猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201229-8E0F-InfiniteSidonSequenceWithNearQuadraticGrowth",
+  "review_scope": {
+    "boundary_cases": "严格递增与正性处理单项和空和。K < k 同时处理下标正性和阈值边界，幂界保留严格不等号。",
+    "correspondence": {
+      "conclusion": "存在满足全部印刷定义并对所有正实数误差都最终严格低于近二次界的无限序列。",
+      "correspondence": "Lean 的零基索引用减一接续纸面索引。纸面每个误差可独立选择阈值，序列则由最外层存在量词固定。",
+      "definitions": "系数为零或一且至多两个为一。Lean 明示单调、正性、二项和唯一及二项和与单项分离，空和分离从正性得出。",
+      "hypotheses": "同一自然数值序列作为见证。增长式对任一正实数误差、其阈值之后的每个正整数下标求值。",
+      "reviewer": "site-review-Q0Hk7sySNGWfGH8vcYtslzR5Y_-obli2W6sfJlnRE70",
+      "scope": "第 98 页的近二次主猜想。该页另述的次三次问法及对数因子界，以及第 99 页的密集尺度问题，各有自己的条件。",
+      "source_statement": "Erdős 1980 年综述印刷第 98 页页首定义与同页 “We both conjectured” 句共同确定本题。"
+    },
+    "dependencies": "冻结 Target.lean 只导入 Mathlib。数学对应依赖自然数严格递增、自然数转实数和实数幂的标准含义。",
+    "domains": "自然数值序列、自然数阈值以及正实数误差。原刊的一基正下标在界内换成 Lean 的零基下标。",
+    "nonvacuity": "严格递增提供无限序列。有限阈值不能避开整个尾部，每个正误差都须达到自己的最终增长界。",
+    "preparer": "site-publication-6223ba612bedac5301e5dd42dda39cab4db31e66",
+    "reviewer": "site-review-Q0Hk7sySNGWfGH8vcYtslzR5Y_-obli2W6sfJlnRE70",
+    "source_sha256": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962",
+    "target_digest": "9c37bc73d7b27b8aa49307428e3d4b7adc2e3de898ef3395fa5dcffe40d34b61"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Simon Sidon"
+    ],
+    "locator": "Printed p. 98 (PDF p. 10). Opening definition and the sentence beginning “We both conjectured”.",
+    "path": "README.md",
+    "prior_credit": "Erdős explicitly reports the joint conjecture with Simon Sidon. The 1956 and 1973 print sources supply earlier formulations. Ruzsa attained a smaller exponent in the counting formulation, and Cilleruelo reached that exponent constructively.",
+    "revision": "6223ba612bedac5301e5dd42dda39cab4db31e66",
+    "sha256": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962"
+  },
+  "source_digest": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962",
+  "sources": {
+    "README.md": {
+      "sha256": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The natural-number index 0 stands for the first term of the sequence.\ndef ErdosSidonDistinctSums (a : ℕ → ℕ) : Prop :=\n  0 < a 0 ∧ StrictMono a ∧\n    (∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l) ∧\n    (∀ i j k : ℕ, i < j → a i + a j ≠ a k)\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, ErdosSidonDistinctSums a ∧\n    ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k : ℕ, K < k →\n      (a (k - 1) : ℝ) < Real.rpow (k : ℝ) (2 + ε)\n",
+    "state": "preparing",
+    "target_digest": "9c37bc73d7b27b8aa49307428e3d4b7adc2e3de898ef3395fa5dcffe40d34b61"
+  },
+  "target_id": "proposition"
+}

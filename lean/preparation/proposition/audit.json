@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 用自然数零编号首项。严格递增保证各下标取值相异，从而取值集合无限。",
+      "clause": "single-witness",
+      "conclusion": "断言存在一条同时满足组合条件和全部尾部增长界的无限序列。其否定排除所有这样的见证。",
+      "definitions": "以所有自然数为定义域的函数表示序列。冻结目标将印刷原文的求和条件放入同一见证的合取式。",
+      "dependencies": "该条依赖冻结文件第 4 至 8 行的定义和同一文件第 12 至 13 行的增长条件。",
+      "hypotheses": "见证必须满足 ErdosSidonDistinctSums，包含正起点、严格递增、二项和唯一性及其与单项的分离。",
+      "nonvacuity": "组合条件和增长条件约束同一见证。仅有有限前缀或仅对单个给定误差提供见证均不足以满足断言。",
+      "quantifiers": "存在量词在所有误差的全称量词之前。每个误差的尾部须由同一个函数 a 达到。",
+      "scope_and_credit": "印刷第 98 页的 “We both conjectured” 指 Paul Erdős 与 Simon Sidon，描述的序列须同时适用于所有正误差。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 下标零是首个有效下标。数值零被正首项和严格递增排除。",
+      "clause": "positive-increasing",
+      "conclusion": "任意两个不同下标代表不同的正整数项，且按原刊的顺序排列。",
+      "definitions": "Lean 中 a 0 是原刊的 a₁，值域为自然数。零小于首项等价于原刊的首项至少为一。",
+      "dependencies": "这一条使用自然数上的次序与 Mathlib 的 StrictMono，同一正性也排除了空和碰撞。",
+      "hypotheses": "冻结定义同时要求首项为正和函数严格递增，因而后续所有项也都是正整数。",
+      "nonvacuity": "自然数下标无上界，严格递增要求对整个序列成立，且单项和的唯一性直接由它给出。",
+      "quantifiers": "正首项约束固定见证，StrictMono 对所有自然数下标的任意严格有序对给出严格增长。",
+      "scope_and_credit": "对应 Paul Erdős 的 1980 年综述印刷第 98 页页首 Sidon 定义中的递增序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "递增写法合并同一对的两种次序。条件的范围是不同下标的二项和，原刊系数的上界是一。",
+      "clause": "two-term-uniqueness",
+      "conclusion": "若两个二项和相等，两组按升序写出的下标必须分别相等，等价于不同二元子集的和各异。",
+      "definitions": "每个系数只能为零或一。选择两个非零系数就是选两个不同下标，对其对应项求和。",
+      "dependencies": "使用自然数的加法和下标次序，结合严格递增把项的选择和下标的选择一一对应。",
+      "hypotheses": "先要求 i 小于 j 且 k 小于 l。比较可以共享一个下标的两种二项取法，同时覆盖不共享下标的情形。",
+      "nonvacuity": "无限定义域提供不同的下标对，等式蕴含式确实禁止不同取法给出相同数值。",
+      "quantifiers": "四个自然数下标任取。两个严格次序前提各将一个二元子集写成唯一的递增下标对。",
+      "scope_and_credit": "原刊第 98 页的零一系数定义给出该条件。现代允许对角和的 Sidon 定义另有对应的存在命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当单项是所加两项中的一项时，不等式已经由另一项为正推出。其余下标仍受明确的不等条件约束。",
+      "clause": "different-sum-lengths",
+      "conclusion": "每个二项和均与所有单项分离。单项互异由严格递增保证，唯一的空和也与所有正和分离。",
+      "definitions": "一个系数为一时得到单项和。两个系数为一时得到二项和。全零选法得到空和。",
+      "dependencies": "第 8 行明确处理二项与单项，第 5 行的正性和严格递增完成单项与空和的比较。",
+      "hypotheses": "二项的下标须不同。正首项和严格递增保证每个单项为正，也保证二项之和为正。",
+      "nonvacuity": "两项之和可能等于序列中的另一项，因此跨长度的条件有实际内容。仅有二项和唯一性时仍可能发生这种碰撞。",
+      "quantifiers": "对任意两个递增下标以及任意单项下标都要求不等。单项下标可以在二项下标之前、之间或之后。",
+      "scope_and_credit": "印刷第 98 页用 “r (or fewer)” 覆盖不同长度。冻结稿在这一点上保留了 Sidon 的原刊约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K 可以是零。K < k 蕴含 k 为正，因此自然数减一准确换算下标。k 等于阈值时原文无需给出界。",
+      "clause": "eventual-growth",
+      "conclusion": "所有受约束下标都满足严格上界，右侧系数为一，指数为二加上当前的实数误差。",
+      "definitions": "纸面的 aₖ 写作 a (k - 1)，取值转成实数后与以实数 k 为底、二加误差为指数的实数幂比较。",
+      "dependencies": "该条依赖第 11 行绑定的同一 a、自然数转实数和 Mathlib 的 Real.rpow。",
+      "hypotheses": "误差严格为正且下标严格超过阈值。同一条外层见证 a 已固定，只有阈值随误差选择。",
+      "nonvacuity": "每个有限阈值之后仍有无穷多个下标。全称量词要求整个尾部，而偶有下标满足上界不足以通过。",
+      "quantifiers": "对每个正实数误差分别存在自然数阈值 K，且每个严格大于 K 的自然数 k 都须满足界。",
+      "scope_and_credit": "该条对应第 98 页共同猜想的近二次尾界。其后提及的次三次结果与本条指数条件的覆盖范围有别。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca1e330e9c4bafe267adbd07d6c07444cb62db4263d078b1cfd6a00a32c2fd57",
+  "repository": "lean4human/L4H-20261214-201229-8E0F-InfiniteSidonSequenceWithNearQuadraticGrowth",
+  "reviewer_operation": "site-review-Q0Hk7sySNGWfGH8vcYtslzR5Y_-obli2W6sfJlnRE70",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1980 年原刊第 98 页页首给出全部选项条件，同页共同猜想给出完整量词和增长界。正首项与严格递增处理空和和单项，定义中的两条全称条件覆盖二项之间以及二项和与单项的比较。存在量词先固定一条序列，随后为每个正实数误差选阈值，再检查每个严格超过阈值的下标。第 98 页的校样附注和 1977 年印刷第 54 页的悬赏问题均指次三次增长。这些材料解释历史进展，原刊的近二次目标仍作为猜想登记。",
+  "source_digest": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962",
+  "target_id": "proposition"
+}

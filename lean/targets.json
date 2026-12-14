@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9c37bc73d7b27b8aa49307428e3d4b7adc2e3de898ef3395fa5dcffe40d34b61",
-      "source": {
-        "revision": "6223ba612bedac5301e5dd42dda39cab4db31e66",
-        "path": "README.md",
-        "sha256": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962",
-        "authors": [
-          "Paul Erdős",
-          "Simon Sidon"
-        ],
-        "locator": "Printed p. 98 (PDF p. 10). Opening definition and the sentence beginning “We both conjectured”.",
-        "prior_credit": "Erdős explicitly reports the joint conjecture with Simon Sidon. The 1956 and 1973 print sources supply earlier formulations. Ruzsa attained a smaller exponent in the counting formulation, and Cilleruelo reached that exponent constructively."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist one infinite $B_2$ sequence in Erdős's printed sense such that for every real $\\varepsilon>0$ there is a nonnegative integer $k_0(\\varepsilon)$ with\n$$\na_k<k^{2+\\varepsilon}\n$$\nfor every positive integer $k>k_0(\\varepsilon)$?",
@@ -36,7 +23,44 @@
           "title": "Erdős–Sidon 无限序列近二次增长猜想",
           "value": "固定同一序列、所有正误差与原刊互异项求和约定，任何证明或否证都直接回答该猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "严格递增与正性处理单项和空和。K < k 同时处理下标正性和阈值边界，幂界保留严格不等号。",
+        "correspondence": {
+          "conclusion": "存在满足全部印刷定义并对所有正实数误差都最终严格低于近二次界的无限序列。",
+          "correspondence": "Lean 的零基索引用减一接续纸面索引。纸面每个误差可独立选择阈值，序列则由最外层存在量词固定。",
+          "definitions": "系数为零或一且至多两个为一。Lean 明示单调、正性、二项和唯一及二项和与单项分离，空和分离从正性得出。",
+          "hypotheses": "同一自然数值序列作为见证。增长式对任一正实数误差、其阈值之后的每个正整数下标求值。",
+          "reviewer": "site-review-Q0Hk7sySNGWfGH8vcYtslzR5Y_-obli2W6sfJlnRE70",
+          "scope": "第 98 页的近二次主猜想。该页另述的次三次问法及对数因子界，以及第 99 页的密集尺度问题，各有自己的条件。",
+          "source_statement": "Erdős 1980 年综述印刷第 98 页页首定义与同页 “We both conjectured” 句共同确定本题。"
+        },
+        "dependencies": "冻结 Target.lean 只导入 Mathlib。数学对应依赖自然数严格递增、自然数转实数和实数幂的标准含义。",
+        "domains": "自然数值序列、自然数阈值以及正实数误差。原刊的一基正下标在界内换成 Lean 的零基下标。",
+        "evidence": {
+          "audit_sha256": "fe5fbf1eb073b28676024395a86583478fdf205b7e2407fe2c0e6b78140d35ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca1e330e9c4bafe267adbd07d6c07444cb62db4263d078b1cfd6a00a32c2fd57"
+        },
+        "nonvacuity": "严格递增提供无限序列。有限阈值不能避开整个尾部，每个正误差都须达到自己的最终增长界。",
+        "preparer": "site-publication-6223ba612bedac5301e5dd42dda39cab4db31e66",
+        "reviewer": "site-review-Q0Hk7sySNGWfGH8vcYtslzR5Y_-obli2W6sfJlnRE70",
+        "source_sha256": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962",
+        "target_digest": "9c37bc73d7b27b8aa49307428e3d4b7adc2e3de898ef3395fa5dcffe40d34b61"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Simon Sidon"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). Opening definition and the sentence beginning “We both conjectured”.",
+        "path": "README.md",
+        "prior_credit": "Erdős explicitly reports the joint conjecture with Simon Sidon. The 1956 and 1973 print sources supply earlier formulations. Ruzsa attained a smaller exponent in the counting formulation, and Cilleruelo reached that exponent constructively.",
+        "revision": "6223ba612bedac5301e5dd42dda39cab4db31e66",
+        "sha256": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962"
+      },
+      "state": "ready",
+      "target_digest": "9c37bc73d7b27b8aa49307428e3d4b7adc2e3de898ef3395fa5dcffe40d34b61"
     }
   }
 }
