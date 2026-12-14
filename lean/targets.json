@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "9c37bc73d7b27b8aa49307428e3d4b7adc2e3de898ef3395fa5dcffe40d34b61",
       "source": {
-        "revision": "a5b0ba1076566e5c917c4e35350921b9f785c0ec",
+        "revision": "6223ba612bedac5301e5dd42dda39cab4db31e66",
         "path": "README.md",
-        "sha256": "680c79f7acec82b4841cb8aee040c4faeb7ab6446dd9575de4765f5a569b4494",
+        "sha256": "e7243c4b7c9181d5ec071bc2d050c0bad51b6ad8869999c9d6f632f764386962",
         "authors": [
           "Paul Erdős",
           "Simon Sidon"
