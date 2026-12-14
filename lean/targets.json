@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201229-8E0F-InfiniteSidonSequenceWithNearQuadraticGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9c37bc73d7b27b8aa49307428e3d4b7adc2e3de898ef3395fa5dcffe40d34b61",
+      "source": {
+        "revision": "a5b0ba1076566e5c917c4e35350921b9f785c0ec",
+        "path": "README.md",
+        "sha256": "680c79f7acec82b4841cb8aee040c4faeb7ab6446dd9575de4765f5a569b4494",
+        "authors": [
+          "Paul Erdős",
+          "Simon Sidon"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). Opening definition and the sentence beginning “We both conjectured”.",
+        "prior_credit": "Erdős explicitly reports the joint conjecture with Simon Sidon. The 1956 and 1973 print sources supply earlier formulations. Ruzsa attained a smaller exponent in the counting formulation, and Cilleruelo reached that exponent constructively."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist one infinite $B_2$ sequence in Erdős's printed sense such that for every real $\\varepsilon>0$ there is a nonnegative integer $k_0(\\varepsilon)$ with\n$$\na_k<k^{2+\\varepsilon}\n$$\nfor every positive integer $k>k_0(\\varepsilon)$?",
+          "title": "Erdős–Sidon conjecture on near-quadratic growth of an infinite sequence",
+          "value": "A fixed proposition captures the uniform choice of sequence, every positive tolerance, and the printed convention on sums of distinct terms."
+        },
+        "zh": {
+          "statement": "是否存在一条符合 Erdős 印刷原文定义的无限 $B_2$ 序列，使得对每个实数 $\\varepsilon>0$，都存在非负整数 $k_0(\\varepsilon)$，且每个满足 $k>k_0(\\varepsilon)$ 的正整数 $k$ 都有\n$$\na_k<k^{2+\\varepsilon}?\n$$",
+          "title": "Erdős–Sidon 无限序列近二次增长猜想",
+          "value": "固定同一序列、所有正误差与原刊互异项求和约定，任何证明或否证都直接回答该猜想。"
+        }
+      }
+    }
+  }
 }
